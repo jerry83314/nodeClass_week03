@@ -35,8 +35,13 @@ const postsSchema = new mongoose.Schema({
     type: Number,
     default: 0,
   },
+  user: {
+    type: mongoose.Schema.ObjectId,
+    ref: "user",
+    required: [true, "ID 未填寫"],
+  }
 });
 
-const posts = mongoose.model("posts", postsSchema);
+const posts = mongoose.model("post", postsSchema);
 
 module.exports = posts;

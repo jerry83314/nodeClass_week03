@@ -12,13 +12,15 @@ const DB = process.env.DATABASE.replace(
 );
 
 // 連接資料庫
-mongoose.connect(DB)
+mongoose.connect("mongodb://localhost:27017/week03")
   .then(() => {
     console.log('連接資料庫成功')
   })
 
 var indexRouter = require('./routes/index');
 var postsRouter = require('./routes/posts');
+var roomsRouter = require('./routes/rooms');
+var usersRouter = require('./routes/users');
 
 var app = express();
 
@@ -30,5 +32,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/posts', postsRouter);
+app.use('/rooms', roomsRouter);
+app.use('/users', usersRouter);
 
 module.exports = app;

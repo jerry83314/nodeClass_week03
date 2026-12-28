@@ -1,10 +1,14 @@
 var express = require('express');
 var router = express.Router();
 const Posts = require('../models/postsModel');
+const User = require('../models/usersModel');
 
 // 取得所有 posts
 router.get('/', async (req, res, next) => {
-  const posts = await Posts.find();
+  const posts = await Posts.find().populate({
+    path: "user",
+    select: "name photo"
+  });
   res.status(200).json(
     {
       "status": "success",
@@ -25,7 +29,8 @@ router.post('/', async (req, res, next) => {
       createAt: "",
       content: data.content,
       likes: 0,
-      comments: 0
+      comments: 0,
+      user: data.user
     });
     const posts = await Posts.find();
     res.status(200).json(
